@@ -65,7 +65,15 @@ def index(state: State) -> Page:
     return Page(state, [
         Header("Student Assignment Tracker"),
         "Welcome! Keep track of your school assignments.",
+
+        "\nInstructions:",
+        "\n• Use Add Assignment to enter new assignments.",
+        "\n• Use View All Assignments to see every assignment.",
+        "\n• Use Upcoming Assignments to view work that is due soon.",
+        "\n• Use Completed Assignments to view finished work.",
+        "\n• Use Filter by Class to see assignments for a specific course.",
         "\n",
+
         Button("Add Assignment", "add_assignment"),
         Button("View All Assignments", "all_assignments"),
         Button("Upcoming Assignments", "upcoming_assignments"),
@@ -94,6 +102,7 @@ def add_assignment(state: State) -> Page:
 
 
 # SAVES THE NEW ASSIGNMENT
+@route
 @route
 def submit_assignment(state: State, assignment_name: str,
                       assignment_course: str,
@@ -139,9 +148,14 @@ def submit_assignment(state: State, assignment_name: str,
     state.assignment_course = ""
     state.assignment_due_date = ""
 
-    return all_assignments(state)
-
-
+    return Page(state, [
+        Header("Assignment Saved Successfully"),
+        "Your assignment has been added to the tracker.",
+        "\n",
+        Button("View All Assignments", "all_assignments"),
+        Button("Add Another Assignment", "add_assignment"),
+        Button("Home", "index")
+    ])
 # DISPLAYS ALL ASSIGNMENTS
 @route
 def all_assignments(state: State) -> Page:
